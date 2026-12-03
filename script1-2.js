@@ -406,7 +406,6 @@ if (typeof GAME === 'undefined') { } else {
                     this.autoExpeditions = true;
                     this.autoExpeditionsInterval = setInterval(() => {
                         let opponents = $("#arena_players").find(`.player button[data-option="arena_attack"][data-quick="1"]:not(.initial_hide_forced)`);
-                        let opponent = parseInt(opponents.attr("data-index"));
                         setTimeout(() => {
                             GAME.parseTimed();
                         }, 100);
@@ -434,7 +433,7 @@ if (typeof GAME === 'undefined') { } else {
                                 a: 8,
                                 type: 3
                             });
-                        } else if (this.auto_arena && !isNaN(opponent)) { } else if (GAME.char_tables.timed_actions[0] == undefined || (! this.auto_arena && GAME.char_tables.timed_actions[1] == undefined && GAME.char_data.bonus16 > GAME.getTime())) {
+                        } else if (this.auto_arena && opponents.length > 0) { } else if (GAME.char_tables.timed_actions[0] == undefined || (! this.auto_arena && GAME.char_tables.timed_actions[1] == undefined && GAME.char_data.bonus16 > GAME.getTime())) {
                             GAME.socket.emit('ga', {
                                 a: 10,
                                 type: 2,
@@ -512,12 +511,12 @@ if (typeof GAME === 'undefined') { } else {
                 const opponents = arenaCon.find('.player button[data-option="arena_attack"][data-quick="1"]:not(.initial_hide_forced)');
             
                 if (opponents.length > 0 && GAME.timed == 0) {
-                    const opponentIndex = parseInt(opponents.first().attr("data-index"));
+                    const opponent = parseInt(opponents.first().attr("data-target"));
             
                     GAME.socket.emit('ga', {
                         a: 46,
                         type: 1,
-                        index: opponentIndex,
+                        target: opponent,
                         quick: 1
                     });
             
@@ -1256,8 +1255,11 @@ if (typeof GAME === 'undefined') { } else {
                         if (komunikatElement) {
                             if (!komunikatElement.querySelector('.gohan') && !komunikatElement.querySelector('.mborn')) {
                                 komunikatElement.innerHTML += `
-                                    <button class="newBtn gohan">Wiedza Gohan</button>
-                                    <button class="newBtn mborn">Wiedza MBorn</button>`;
+                                    <div class="kom_btn_group" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+                                        <button class="newBtn gohan" style="flex:1 1 160px; max-width:100%; box-sizing:border-box;">Wiedza Gohan</button>
+                                        <button class="newBtn mborn" style="flex:1 1 160px; max-width:100%; box-sizing:border-box;">Wiedza MBorn</button>
+                                    </div>
+                                `;
                             }
                             let closeKomElement = document.querySelector("#kom_con > div > div.close_kom");
                             if (closeKomElement && !closeKomElement.hasAttribute("data-close-handler")) {
@@ -2304,7 +2306,7 @@ if (typeof GAME === 'undefined') { } else {
             if (this.koms.indexOf(kom) == -1) {
                 if (this.komc > 50) this.komc = 40;
                 var ind = this.koms.push(kom) - 1;
-                JQS.kcc.append(`<div class="kom" style="top:130px; width:480px;"><div class="close_kom" data-ind="${ind}"><b>X</b></div><div class="content">${kom}</div></div>`);
+                JQS.kcc.append(`<div class="kom" style="top:40%;"><div class="close_kom" data-ind="${ind}"><b>X</b></div><div class="content">${kom}</div></div>`);
                 this.komc++;
                 kom_close_bind();
             }

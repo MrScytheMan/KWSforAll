@@ -295,12 +295,14 @@ class locationWrapper {
                 let locationWrapperCSS = `
                 #changeLocationWrapper {
                     display: flex;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: fit-content;
                     align-items: center;
                     justify-content: center;
                     gap: 15px;
                     margin-top: -50px;
                     position: relative; /* Pozycjonowanie względne */
-                    z-index: 10; /* Wyższy z-index, aby kontener był nad innymi elementami */
                 }
                 #changeLocationWrapper .arrow {
                     width: 50px;
@@ -315,7 +317,6 @@ class locationWrapper {
                     cursor: pointer;
                     transition: transform 0.2s, box-shadow 0.2s;
                     position: relative; /* Pozycjonowanie względne */
-                    z-index: 20; /* Zwiększamy z-index, aby strzałki były na wierzchu */
                 }
                 #changeLocationWrapper .arrow:hover {
                     transform: scale(1.1);
@@ -327,9 +328,6 @@ class locationWrapper {
                     font-weight: bold;
                     text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
                     white-space: nowrap; /* Zapobiega zawijaniu tekstu */
-                }
-                #loc_bons {
-                    z-index: 20; /* Najwyższy możliwy z-index */
                 }`;
                 let locationWrapperHTML = `
                 <div id="changeLocationWrapper">
@@ -377,8 +375,8 @@ class filterQuest {
                 let questFilterHTML = `<input type="text" id="quest-filter-input" placeholder="Wpisz coś..." autocomplete="off"/>`;
                 let questFilterCSS = { 
                     position: 'absolute', 
-                    top: '45px', 
-                    right: '120px', 
+                    left: '50%',
+                    transform: 'translateX(-50%)',
                     backgroundSize: '100% 100%', 
                     border: '1px solid rgb(42 173 173 / 44%)', 
                     color: 'white',
@@ -389,7 +387,7 @@ class filterQuest {
                     lineHeight: '40px',
                     textTransform: 'uppercase',
                 };
-                $('#rightArrow').after(questFilterHTML);
+                $("#field_sett").prepend(questFilterHTML);
                 $("#quest-filter-input").css(questFilterCSS);
                 $("#quest-filter-input").on("input", this.filterQuests);
             }
