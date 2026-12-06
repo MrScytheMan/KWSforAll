@@ -1204,6 +1204,7 @@ if (typeof GAME === 'undefined') { } else {
                     case 2: // On select character set lastCharacter
                         this.settings.lastCharacter = res.char_id;
                         this.updateSettings();
+                        this.loadAFO();
                         break;
                     case 7: //?? PvP fight result?
                         if (!this.stopped) {
@@ -1672,9 +1673,6 @@ if (typeof GAME === 'undefined') { } else {
                             this.switchCharacter('next')
                         }
                     }
-                });
-                $("body").on("click", ".qlink.load_afo", () => {
-                    this.loadAFO()
                 });
 
                 $("body").on("click", ".qlink.go_to_emp", (el) => {
@@ -2293,7 +2291,7 @@ if (typeof GAME === 'undefined') { } else {
             loadAFO() {
                 if (typeof this.afo_is_loaded == 'undefined') {
                     this.afo_is_loaded = true;
-                    $.get(gitUrl + "/uncodedeeee.js", (data) => {
+                    $.get(gitUrl + "/afo.js", (data) => {
                         $("body").append(`<script>${data}<\/script>`);
                     }).fail(() => {
                         GAME.komunikat("Wystąpił błąd w ładowaniu skryptu, odśwież stronę i spróbuj ponownie!");
