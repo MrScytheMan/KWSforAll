@@ -1073,6 +1073,8 @@ if (typeof GAME === 'undefined') {} else {
 */
 
             let RESP = {
+                active: false,
+                checkFailedCount: 0,
                 delay: GAME.char_id === 31151 ? 10 : 100,
                 CONF_PURPLE_AMOUNT: 30,
                 SENZU_IDS: {
@@ -1158,11 +1160,14 @@ if (typeof GAME === 'undefined') {} else {
             };
             RESP.action = async (fmId = GAME.field_mob_id) => {
                 if (STATE.cfg.pvm.active) {
+                    RESP.active = true;
                     await RESP.check_all()
                     const check_bless = await RESP.check_bless()
 
                     if (!check_bless) {
-                        if (STATE.cfg.pvm.multifight) return RESP.fightMulti(fmId);
+                        if (STATE.cfg.pvm.multifight) {
+                          return RESP.fightMulti(fmId);
+                        }
                         while (await RESP.IdMobsExist(0)) {
                             await RESP.qmattacko()
                             await delay(51)
@@ -2212,15 +2217,20 @@ if (typeof GAME === 'undefined') {} else {
             // recovery
             recovery = async () => {
                 if (STATE.cfg.pvp.active && GAME.char_id) { 
-                    GAME.page_switch('game_map')
                     await delay(2000);
                     PVP.run()
-                } else if (STATE.cfg.pvm.active && GAME.char_id) { 
-                    GAME.page_switch('game_map')
-                    await delay(2000);
-                    RESP.action()
-                } 
+                }
             }
             recovery()
+            setInterval(() => {
+              if (STATE.cfg.pvm.active && !RESP.active) {
+                console.log("PVM loop not working checking... " + RESP.checkFailedCount);
+                if (RESP.checkFailedCount < 2) return RESP.checkFailedCount++
+                RESP.action()
+              } else {
+                RESP.checkFailedCount = 0;
+              }
+              RESP.active = false;
+            }, 5000);
     }, 50);
 }
