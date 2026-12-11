@@ -42,9 +42,14 @@ function handleLogin() {
     }
 }
 
-let kws_recovery = false
+let kws_recovery = true
 const kws_settings = getSettings()
 setInterval(function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('recovery') === 'true') {
+        return handleLogin();
+    }
+
     if (typeof window.GAME !== 'undefined' && GAME.connectionRecovery.canSend()) {
         if (GAME.char_id == 0) {
             setTimeout(() => {
@@ -53,9 +58,14 @@ setInterval(function() {
                     console.log(`[Auto-Restore] Selecting character: ${lastCharacter}`);
                     GAME.emitOrder({a:2,char_id: lastCharacter})
                 }
-            }, 3000);
+            }, 2000);
+            return;
         }
-        if(kws_recovery) kws_recovery = false;
+        if (!GAME.map.initiated) {
+           GAME.page_switch('game_map') 
+           return;
+        }
+        kws_recovery = false
         return;
     }
 
@@ -66,12 +76,6 @@ setInterval(function() {
             return;
         }
         kws_recovery = true;
-    }
-
-    const urlParams = new URLSearchParams(window.location.search);
-
-    if (urlParams.get('recovery') === 'true') {
-        handleLogin();
     }
 }, 5000);
 
@@ -1204,6 +1208,8 @@ if (typeof GAME === 'undefined') { } else {
                     case 2: // On select character set lastCharacter
                         this.settings.lastCharacter = res.char_id;
                         this.updateSettings();
+                        break;
+                    case 3: // On map load
                         this.loadAFO();
                         break;
                     case 7: //?? PvP fight result?
