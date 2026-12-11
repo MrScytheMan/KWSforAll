@@ -2210,11 +2210,9 @@ if (typeof GAME === 'undefined') {} else {
             // recovery
             recovery = async () => {
                 if (STATE.cfg.pvp.active && GAME.char_id) { 
-                    GAME.page_switch('game_map')
                     await delay(2000);
                     PVP.run()
                 } else if (STATE.cfg.pvm.active && GAME.char_id) { 
-                    GAME.page_switch('game_map')
                     await delay(2000);
                     RESP.action()
                 } 
