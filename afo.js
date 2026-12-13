@@ -16,6 +16,7 @@ if (typeof GAME === 'undefined') {} else {
         },
         pvm: {
             active: false,
+            arena: false,
             code: true,
             codeAcc: false,
             subka: true,
@@ -273,6 +274,9 @@ if (typeof GAME === 'undefined') {} else {
                     <div class="sekcja afo-section pvm_dragg">SPAWN MOBKóW</div>
                     <div class="afo-button panel-toggle" data-state="active">
                       RESP <b class="panel_status">Off</b>
+                    </div>
+                    <div class="afo-button panel-toggle" data-state="arena">
+                      Arena <b class="panel_status">Off</b>
                     </div>
                     <div class="afo-button panel-toggle" data-state="code">
                       Kody <b class="panel_status">On</b>
@@ -1077,6 +1081,7 @@ if (typeof GAME === 'undefined') {} else {
                 checkFailedCount: 0,
                 delay: GAME.char_id === 31151 ? 10 : 100,
                 CONF_PURPLE_AMOUNT: 30,
+                arenaCheck: 0,
                 SENZU_IDS: {
                     blue: 1244,
                     green: 1242,
@@ -1087,6 +1092,31 @@ if (typeof GAME === 'undefined') {} else {
                 }
             };
 
+            RESP.checkArena = async () => {
+                if (!STATE.cfg.pvm.arena) return;
+
+                if (Date.now() - RESP.arenaCheck < 60000) return;
+
+                GAME.socket.emit('ga', {a: 46,type: 0});
+                await delay(300);
+
+                while (GAME.timed == 0) {
+                    const opponents = $("#arena_players").find('.player button[data-option="arena_attack"][data-quick="1"]:not(.initial_hide_forced)');
+                    if (opponents.length === 0) break;
+                    const opponent = parseInt(opponents.first().attr("data-target"), 10);
+
+                    GAME.socket.emit('ga', {
+                        a: 46,
+                        type: 1,
+                        target: opponent,
+                        quick: 1
+                    });
+
+                    await delay(100);
+                }
+
+                RESP.arenaCheck = Date.now()
+            };
             RESP.check_ssj = async () => {
                 if (!STATE.cfg.pvm.checkSSJ) return;
 
@@ -1154,6 +1184,7 @@ if (typeof GAME === 'undefined') {} else {
                 }
             };
             RESP.check_all = async () => {
+                await RESP.checkArena()
                 await RESP.check_ssj()
                 await RESP.check_code()
                 await RESP.checkSub()
