@@ -1079,7 +1079,7 @@ if (typeof GAME === 'undefined') {} else {
             let RESP = {
                 active: false,
                 checkFailedCount: 0,
-                delay: GAME.char_id === 31151 ? 10 : 100,
+                delay: GAME.char_id === 31151 ? 15 : 90,
                 CONF_PURPLE_AMOUNT: 30,
                 arenaCheck: 0,
                 SENZU_IDS: {
