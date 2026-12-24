@@ -6,7 +6,6 @@ function getSettings() {
     let settings = JSON.parse(localStorage.getItem("kws_settings"));
     let settings_sample = {
         lastCharacter: null,
-        hide_tracker: false,
         aeCodes: false,
         spawner: [1000, [0, 0, 0, 0, 0, 0]]
     };
@@ -122,6 +121,11 @@ if (typeof GAME === 'undefined') { } else {
                 this.loadRiddles((data) => {
                     this.riddles = data;
                 });
+                this.quest = {
+                    tracker: {
+                        applyCustom: () => this.qTrackerApplyCustom(),
+                    },
+                };
                 this.addToCSS(`.kom {background: url(/gfx/layout/tloPilot.png); background-size: cover; border-image: url(/gfx/layout/mapborder.png) 7 8 7 7 fill; border-style: solid; border-width: 7px 8px 7px 7px; box-shadow: none;}.kom .close_kom b {background: url(/gfx/layout/tloPilot.png);}.exchange_win {overflow-y: auto;overflow-x: hidden;padding-right: 10px;box-sizing: border-box;}.exchange_win::-webkit-scrollbar {width: 13px;}.exchange_win::-webkit-scrollbar-track {background: #f0f0f0;border-radius: 10px;}.exchange_win::-webkit-scrollbar-thumb {background: #c0c0c0;border-radius: 10px;border: 2px solid transparent;background-clip: content-box;}.exchange_win {scrollbar-width: thin;scrollbar-color: #c0c0c0 #f0f0f0;}`);
                 this.addToCSS(`#emp_list .petopt_btns .newBtn{margin:0px 3px 3px 0px;} .newBtn.do_all_instances{color:#e5d029;}`);
                 this.addToCSS(`#quick_bar{z-index:4;} .qlink.kws_active_icon{animation-name:kws_active_icon;animation-duration:1s;animation-iteration-count:infinite;}@keyframes kws_active_icon { 0% { filter: hue-rotate(168deg); } 50% { filter:hue-rotate(40deg); } 100% { filter: hue-rotate(168deg); } } .sideIcons{ width:29px; height:29px; left:-37px; background-size:contain; } .autoExpeCodes{background:#12121294; border:1px solid rgb(87, 87, 114); border-radius:5px 0px 0px 5px; position:absolute; top:-100px; left:-97px; padding:5px; display:none; color:#ffe500c7; user-select:none;} .manage_autoExpeditions:hover + .autoExpeCodes, .autoExpeCodes:hover{ display:flex; } .autoExpeCodes .newCheckbox{margin: 0 auto; display: block;} `);
@@ -276,6 +280,38 @@ if (typeof GAME === 'undefined') { } else {
                 });
                 // add instances to fast_locations
                 GAME.fast_locations.push(369, 394, 405, 407, 472, 478, 577, 580, 872);
+            }
+            qTrackerApplyCustom() {
+                const $dragCon = $('#drag_con');
+                const CURRENT_LOC_COLOR = '#7dd3fc';
+                const SEP_ORDER = { sep3: 0, sep4: 1, sep2: 2 };
+                const currentLoc = String(GAME?.char_data?.loc ?? '');
+                if (!currentLoc || !$dragCon.length) return;
+
+                const items = $dragCon.children('.qtrack').get();
+                if (!items.length) return;
+
+                const getSepRank = (el) => {
+                    const sep = el.querySelector('[class*="sep"]');
+                    if (!sep) return 99;
+                    for (const cls of sep.classList) {
+                        if (cls in SEP_ORDER) return SEP_ORDER[cls];
+                    }
+                    return 99;
+                };
+
+                for (const el of items) {
+                    const isHere = el.dataset.loc === currentLoc;
+                    const title = el.querySelector('.track-title');
+                    if (title) title.style.color = isHere ? CURRENT_LOC_COLOR : '';
+                }
+            
+                items.sort((a, b) =>
+                    (a.dataset.loc === currentLoc ? -1 : 1) - (b.dataset.loc === currentLoc ? -1 : 1) ||
+                    getSepRank(a) - getSepRank(b)
+                );
+            
+                $dragCon.append(items);
             }
             loadRiddles(cb) {
                 fetch(`${gitUrl}/riddles.json`).then(res => res.json()).then((out) => {
@@ -1211,6 +1247,7 @@ if (typeof GAME === 'undefined') { } else {
                         break;
                     case 3: // On map load
                         this.loadAFO();
+                        this.quest.tracker.applyCustom()
                         break;
                     case 7: //?? PvP fight result?
                         if (!this.stopped) {
@@ -1422,16 +1459,6 @@ if (typeof GAME === 'undefined') { } else {
                 });
                 $("body").on("click", `.kws_top_bar_section.train_upgr_info`, () => {
                     GAME.page_switch('game_train');
-                });
-                $('#drag_tracker').off('click').on('click', () => {
-                    if (!this.settings.hide_tracker) {
-                        $('#drag_con').hide();
-                        this.settings.hide_tracker = true;
-                    } else {
-                        $('#drag_con').show();
-                        this.settings.hide_tracker = false;
-                    }
-                    this.updateSettings();
                 });
                 $("body").on("click", ".qlink.get_titles_list", () => {
                     this.getTitlesList((html) => {
@@ -2396,14 +2423,13 @@ if (typeof GAME === 'undefined') { } else {
         GAME.parseTracker_o = GAME.parseTracker;
         GAME.parseTracker = function(track){
             GAME.parseTracker_o(track);
-
-            $('#drag_con').removeClass('scroll');
-            if (!kws.settings.hide_tracker) {
-                $('#drag_con').show();
-            } else {
-                $('#drag_con').hide();
-            }
-        }
+            kws.quest.tracker.applyCustom()
+        };
+        GAME.parseSingleTracker_o = GAME.parseSingleTracker
+        GAME.parseSingleTracker = function (track) {
+            GAME.parseSingleTracker_o(track);
+            kws.quest.tracker.applyCustom()
+        };
         GAME.getEmpDetails = function (petd) {
             kws.findWorker(petd, (el) => {
                 let emp_local = parseInt(el.attr("data-emp_local"));
