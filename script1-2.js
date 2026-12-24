@@ -278,8 +278,6 @@ if (typeof GAME === 'undefined') { } else {
                 GAME.socket.on('gr', (res) => {
                     this.handleSockets(res);
                 });
-                // add instances to fast_locations
-                GAME.fast_locations.push(369, 394, 405, 407, 472, 478, 577, 580, 872);
             }
             qTrackerApplyCustom() {
                 const $dragCon = $('#drag_con');
@@ -1374,9 +1372,6 @@ if (typeof GAME === 'undefined') { } else {
                         $("#clan_inner_stelep").attr("style", "display:none;");
                     }
                 });
-                $("body").on("click", "#changeProfile", () => {
-                    this.resetAFO();
-                });
                 $("body").on("click", "#changeProfilePrev", () => {
                     this.switchCharacter('prev')
                     this.resetCalculatedPower();
@@ -1610,13 +1605,6 @@ if (typeof GAME === 'undefined') { } else {
                 $("body").on("click", `[data-option="map_alternative_pilot"]`, () => {
                     this.createAlternativePilot();
                 });
-                GAME.executeIx_o = GAME.executeIx
-                GAME.questProceed = this.questProceed
-                GAME.executeIx = function () {
-                    if (!GAME.questProceed()) {
-                        return GAME.executeIx_o();
-                    }
-                };
                 $(document).keydown((event) => {
                     if (!$("input, textarea").is(":focus")) {
                         if (event.key === "x" || event.key === "X") {
@@ -2010,7 +1998,7 @@ if (typeof GAME === 'undefined') { } else {
                 }
 
                 $('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
-                $('#map_canvas_container').append("<div style='position:absolute; top:530px; left:144px; z-index:999;'><button 		 id='klawiszw' style='width: 70px; height: 70px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 50px;'>&#8593;</button></div>");
+                $('#map_canvas_container').append("<div style='position:absolute; top:530px; left:144px; z-index:999;'><button id='klawiszw' style='width: 70px; height: 70px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 50px;'>&#8593;</button></div>");
                 $('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
                 $('#map_canvas_container').append("<div style='position:absolute; top:530px; left:65px; z-index:999;'><button id='klawiszq' style='width: 70px; height: 70px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 50px;'>Q</button></div>");
                 $('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
@@ -2055,128 +2043,120 @@ if (typeof GAME === 'undefined') { } else {
                 $('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
                 $('#map_canvas_container').append("<div style='position:absolute; top:730px; left:310px; z-index:999;'><button id='klawiszb5' style='width:60px; height: 60px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 16px;'>B</button></div>");
                 $('#map_canvas_container').append("<div style='position:absolute; top:730px; left:436px; z-index:999;'><button id='klawiszn' style='width: 60px; height: 60px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 16px;'>N</button></div>");
-	$('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
-	$('#map_canvas_container').append("<div style='position:absolute; top:851px; left:89px; z-index:999;'><button id='klawisz1' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>1</button></div>");	
-	$('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
-	$('#map_canvas_container').append("<div style='position:absolute; top:851px; left:149px; z-index:999;'><button id='klawisz2' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>2</button></div>");
-	$('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
-	$('#map_canvas_container').append("<div style='position:absolute; top:851px; left:209px; z-index:999;'><button id='klawisz3' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>3</button></div>");	
-	$('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
-	$('#map_canvas_container').append("<div style='position:absolute; top:911px; left:89px; z-index:999;'><button id='klawisz4' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>4</button></div>");
-	$('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
-	$('#map_canvas_container').append("<div style='position:absolute; top:911px; left:149px; z-index:999;'><button id='klawisz5' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>5</button></div>");	
-	$('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
-	$('#map_canvas_container').append("<div style='position:absolute; top:911px; left:209px; z-index:999;'><button id='klawisz6' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>6</button></div>");	
-	$('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
-	$('#map_canvas_container').append("<div style='position:absolute; top:971px; left:89px; z-index:999;'><button id='klawisz7' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>7</button></div>");	
-	$('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
-	$('#map_canvas_container').append("<div style='position:absolute; top:971px; left:149px; z-index:999;'><button id='klawisz8' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>8</button></div>");
-	$('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
-	$('#map_canvas_container').append("<div style='position:absolute; top:971px; left:209px; z-index:999;'><button id='klawisz9' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>9</button></div>");
-	$('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
-	$('#map_canvas_container').append("<div style='position:absolute; top:1031px; left:89px; z-index:999;'><button id='klawiszspacja' style='width: 150px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>----------------</button></div>");									
+                $('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
+                $('#map_canvas_container').append("<div style='position:absolute; top:851px; left:89px; z-index:999;'><button id='klawisz1' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>1</button></div>");
+                $('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
+                $('#map_canvas_container').append("<div style='position:absolute; top:851px; left:149px; z-index:999;'><button id='klawisz2' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>2</button></div>");
+                $('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
+                $('#map_canvas_container').append("<div style='position:absolute; top:851px; left:209px; z-index:999;'><button id='klawisz3' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>3</button></div>");
+                $('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
+                $('#map_canvas_container').append("<div style='position:absolute; top:911px; left:89px; z-index:999;'><button id='klawisz4' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>4</button></div>");
+                $('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
+                $('#map_canvas_container').append("<div style='position:absolute; top:911px; left:149px; z-index:999;'><button id='klawisz5' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>5</button></div>");
+                $('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
+                $('#map_canvas_container').append("<div style='position:absolute; top:911px; left:209px; z-index:999;'><button id='klawisz6' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>6</button></div>");
+                $('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
+                $('#map_canvas_container').append("<div style='position:absolute; top:971px; left:89px; z-index:999;'><button id='klawisz7' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>7</button></div>");
+                $('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
+                $('#map_canvas_container').append("<div style='position:absolute; top:971px; left:149px; z-index:999;'><button id='klawisz8' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>8</button></div>");
+                $('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
+                $('#map_canvas_container').append("<div style='position:absolute; top:971px; left:209px; z-index:999;'><button id='klawisz9' style='width: 50px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>9</button></div>");
+                $('.clearfix').append('<div id="map_canvas_container" style="position:absolute; top:731px; left:59px; "></div>');
+                $('#map_canvas_container').append("<div style='position:absolute; top:1031px; left:89px; z-index:999;'><button id='klawiszspacja' style='width: 150px; height: 50px; border-radius: 5px; border: 2px solid white; padding: 5px; background-color: black; color: white; cursor: pointer; font-size: 20px;'>----------------</button></div>");
                 this.bindAlternativePilotButtons();
             }
             bindAlternativePilotButtons() {
-			$('#klawiszspacja').click(() => {
-			    const originalCreateAlternativePilot = createAlternativePilot;
-			    function createAlternativePilot() {
-			    }
+                $('#klawiszspacja').click(() => {
+                    const originalCreateAlternativePilot = createAlternativePilot;
+                    function createAlternativePilot() {
+                    }
 
-			    delete window.createAlternativePilot;
+                    delete window.createAlternativePilot;
 
-			    $('#klawiszw, #klawiszy, #klawisz1, #klawisz2, #klawisz3, #klawisz4, #klawisz5, #klawisz6, #klawisz7, #klawisz8, #klawisz9, #klawiszq, #klawisze, #klawiszs, #klawisza, #klawiszd, #klawiszx, #klawiszz, #klawiszc, #klawiszr, #klawiszy, #klawiszv, #klawiszqx3, #klawiszwx3, #klawiszex3, #klawiszax3, #klawiszsx3, #klawiszdx3, #klawiszzx3, #klawiszcx3, #klawiszvx3, #klawiszb5, #klawiszspacja, #klawiszn').remove();
+                    $('#klawiszw, #klawiszy, #klawisz1, #klawisz2, #klawisz3, #klawisz4, #klawisz5, #klawisz6, #klawisz7, #klawisz8, #klawisz9, #klawiszq, #klawisze, #klawiszs, #klawisza, #klawiszd, #klawiszx, #klawiszz, #klawiszc, #klawiszr, #klawiszy, #klawiszv, #klawiszqx3, #klawiszwx3, #klawiszex3, #klawiszax3, #klawiszsx3, #klawiszdx3, #klawiszzx3, #klawiszcx3, #klawiszvx3, #klawiszb5, #klawiszspacja, #klawiszn').remove();
 
-			    var kwsHidePilotElement = document.getElementById('kws_hidePilot');
-			    var mapPilotElement = document.getElementById('map_pilot');
-			    if (kwsHidePilotElement) {
-				kwsHidePilotElement.value = '0';
-				var changeEvent = new Event('change');
-				kwsHidePilotElement.dispatchEvent(changeEvent);
-				if (kwsHidePilotElement.value === '0' && mapPilotElement) {
-				    mapPilotElement.style.display = 'block';
-				}
-				var clickEvent = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
-				kwsHidePilotElement.dispatchEvent(clickEvent);
-			    }
-			    createAlternativePilot = originalCreateAlternativePilot;
-			});
-      
-                $('#klawiszw').click(() => {
-                    GAME.map_move(2) // klawisz 'w'
+                    var kwsHidePilotElement = document.getElementById('kws_hidePilot');
+                    var mapPilotElement = document.getElementById('map_pilot');
+                    if (kwsHidePilotElement) {
+                        kwsHidePilotElement.value = '0';
+                        var changeEvent = new Event('change');
+                        kwsHidePilotElement.dispatchEvent(changeEvent);
+                        if (kwsHidePilotElement.value === '0' && mapPilotElement) {
+                            mapPilotElement.style.display = 'block';
+                        }
+                        var clickEvent = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+                        kwsHidePilotElement.dispatchEvent(clickEvent);
+                    }
+                    createAlternativePilot = originalCreateAlternativePilot;
                 });
- 		  $('#klawisz1').click(() => {
-		  var keyEvent = jQuery.Event('keydown');
-		  keyEvent.which = 49;  // Kod klawisza '1'
-		  $(document).trigger(keyEvent);
-		});	
-		$('#klawisz2').click(() => {
-		    GAME.socket.emit('ga', {
-			a: 15,
-			type: 13
-		    });
-		});
-
-		$('#klawisz3').click(() => {
-		    GAME.socket.emit('ga', {
-			a: 39,
-			type: 32
-		    });
-		});
-
-		$('#klawisz4').click(() => {
-		    this.bless();
-		});
-
-		$('#klawisz5').click(() => {
-		    setTimeout(() => {
-			GAME.socket.emit('ga', {
-			    a: 54,
-			    type: 0
-			});
-		    }, 300);
-		    setTimeout(() => {
-			this.vip();
-		    }, 600);
-		    GAME.socket.emit('ga', {
-			a: 15,
-			type: 7
-		    });
-		});
-
-		$('#klawisz6').click(() => {
-		    GAME.socket.emit('ga', {
-			a: 39,
-			type: 46,
-			rent: 3
-		    });
-		});
-
-		$('#klawisz7').click(() => {
-		    GAME.socket.emit('ga', {
-			a: 10,
-			type: 2,
-			ct: 0
-		    });
-		});
-
-		$('#klawisz8').click(() => {
-		    let set = $("#ekw_sets").find(".option.ek_sets_all" + ":not(.current)").attr("data-set");
-		    if (set != undefined) {
-			GAME.socket.emit('ga', {
-			    a: 64,
-			    type: 2,
-			    set: set
-			});
-		    }
-		});
-
-		$('#klawisz9').click(() => {
-		    var keyEvent = jQuery.Event('keydown');
-		    keyEvent.which = 57;  // Kod klawisza '9'
-		    $(document).trigger(keyEvent);
-		});
-            
+                $('#klawiszw').click(() => {
+                  GAME.map_move(2) // klawisz 'w'
+                });
+                $('#klawisz1').click(() => {
+                  var keyEvent = jQuery.Event('keydown');
+                  keyEvent.which = 49;  // Kod klawisza '1'
+                  $(document).trigger(keyEvent);
+                });
+                $('#klawisz2').click(() => {
+                    GAME.socket.emit('ga', {
+                      a: 15,
+                      type: 13
+                    });
+                });
+                $('#klawisz3').click(() => {
+                    GAME.socket.emit('ga', {
+                      a: 39,
+                      type: 32
+                    });
+                });
+                $('#klawisz4').click(() => {
+                  this.bless();
+                });
+                
+                $('#klawisz5').click(() => {
+                  setTimeout(() => {
+                    GAME.socket.emit('ga', {
+                      a: 54,
+                      type: 0
+                    });
+                  }, 300);
+                  setTimeout(() => {
+                    this.vip();
+                  }, 600);
+                  GAME.socket.emit('ga', {
+                    a: 15,
+                    type: 7
+                  });
+                });
+                $('#klawisz6').click(() => {
+                    GAME.socket.emit('ga', {
+                      a: 39,
+                      type: 46,
+                      rent: 3
+                    });
+                });
+                $('#klawisz7').click(() => {
+                    GAME.socket.emit('ga', {
+                      a: 10,
+                      type: 2,
+                      ct: 0
+                    });
+                });
+                $('#klawisz8').click(() => {
+                    let set = $("#ekw_sets").find(".option.ek_sets_all" + ":not(.current)").attr("data-set");
+                    if (set != undefined) {
+                      GAME.socket.emit('ga', {
+                          a: 64,
+                          type: 2,
+                          set: set
+                      });
+                    }
+                });
+                $('#klawisz9').click(() => {
+                    var keyEvent = jQuery.Event('keydown');
+                    keyEvent.which = 57;  // Kod klawisza '9'
+                    $(document).trigger(keyEvent);
+                });
                 $('#klawiszq').click(() => {
                     GAME.map_move(6) //klawisz 'q'
                 });
@@ -2286,8 +2266,6 @@ if (typeof GAME === 'undefined') { } else {
                 const charList = [...document.querySelectorAll('#char_list_con li')].map(li => Number(li.dataset.char_id));
                 const charIndex = charList.indexOf(GAME.char_data.id)
 
-                this.resetAFO();
-
                 let targetIndex;
                 if (direction === 'next') {
                     targetIndex = (charIndex + 1) % charList.length;
@@ -2295,31 +2273,6 @@ if (typeof GAME === 'undefined') { } else {
                     targetIndex = (charIndex - 1 + charList.length) % charList.length;
                 }
                 GAME.emitOrder({ a: 2, char_id: charList[targetIndex] });
-            }
-            resetAFO() {
-                //console.log("KWA_RESET_AFO: reset AFO values");
-                if ($("#resp_Panel .resp_status").eq(0).hasClass("green")) {
-                    $("#resp_Panel .afo-button.resp_resp").click();
-                }
-                if ($("#pvp_Panel .pvp_status").eq(0).hasClass("green")) {
-                    $("#pvp_Panel .afo-button.pvp_pvp").click();
-                }
-                if ($("#lpvm_Panel .lpvm_status").eq(0).hasClass("green")) {
-                    $("#lpvm_Panel .afo-button.lpvm_lpvm").click();
-                }
-                if ($("#res_Panel .res_status").eq(0).hasClass("green")) {
-                    $("#res_Panel .afo-button.res_res").click();
-                }
-                if ($(".manage_autoExpeditions").eq(0).hasClass("kws_active_icon")) {
-                    $(".manage_autoExpeditions").click();
-                }
-                setTimeout(() => {
-                    //console.log("KWA_RESET_AFO: reset tournaments values");
-                    this.tourSigned = false;
-                    this.tournamentCategory = undefined;
-                    this.newTournamentID = undefined;
-                    this.isCheckingTournaments = false;
-                }, 1000);
             }
             loadAFO() {
                 if (typeof this.afo_is_loaded == 'undefined') {
@@ -2333,6 +2286,10 @@ if (typeof GAME === 'undefined') { } else {
             }
         }
         const kws = new kwsv3();
+
+        // add instances to fast_locations
+        GAME.fast_locations.push(369, 394, 405, 407, 472, 478, 577, 580, 872);
+
         GAME.komunikat2 = function (kom) {
             if (this.koms.indexOf(kom) == -1) {
                 if (this.komc > 50) this.komc = 40;
@@ -2342,6 +2299,12 @@ if (typeof GAME === 'undefined') { } else {
                 kom_close_bind();
             }
         }
+        GAME.executeIx_o = GAME.executeIx
+        GAME.executeIx = function () {
+            if (!kws.questProceed()) {
+                return GAME.executeIx_o();
+            }
+        };
         GAME.cached_data_o = GAME.cached_data;
         GAME.cached_data = function () {
             GAME.cached_data_o();
@@ -2472,101 +2435,104 @@ if (typeof GAME === 'undefined') { } else {
             }
             return false
         }
-        GAME.parseQuest = function (res) {
-            var quest = res.q_step;
-            var con = '<div class="quest_win diff' + quest.difficulty + '"><div class="sekcja">' + quest.header + '</div><div class="option closeicon" data-option="close_quest"></div><div class="quest_desc scroll"><span class="qtitle">&raquo; ' + quest.title + '</span><hr />' + this.parseContent(quest.content).replaceAll('&player', '<b class="orange">' + this.char_data.name + '</b>').replaceAll('&Player', '<b class="orange">' + this.char_data.name + '</b>') + '</div>';
-            var qrdy = true;
-            var conf = '';
-            if (quest.want) {
-                var extr = '';
-                var extr1 = '';
-                var extr2 = '';
-                var extr3 = '';
-                if (quest.difficulty > 0) {
-                    var ratio = this.getDiffQuestRatio(1, quest.difficulty);
-                    if (ratio < 1) extr = '<span class="green"> - ' + (100 - ratio * 100) + '% </span>';
-                    else extr = '<span class="red"> + ' + (ratio * 100 - 100) + '% </span>';
-                }
-                if (quest.can_roll) {
-                    extr += '<div class="quest_roll option" data-option="quest_roll" data-qb_id="' + quest.qb_id + '" data-toggle="tooltip" data-original-title="<div class=tt>Losuj inną trudność zadania<br />Koszt: 1 Kostka do Gry</div>"></div>';
-                    extr1 += '<div class="quest_roll1 option" data-option="quest_roll1" data-qb_id="' + quest.qb_id + '" data-toggle="tooltip" data-original-title="<div class=tt>Losuj -50%<br />Koszt: 1 Kostka do Gry</div>"></div>';
-                    extr2 += '<div class="quest_roll2 option" data-option="quest_roll2" data-qb_id="' + quest.qb_id + '" data-toggle="tooltip" data-original-title="<div class=tt>Losuj 150% lub 200%<br />Koszt: 1 Kostka do Gry</div>"></div>';
-                    extr3 += '<div class="quest_roll3 option" data-option="quest_roll3" data-qb_id="' + quest.qb_id + '" data-toggle="tooltip" data-original-title="<div class=tt>Losuj 200%<br />Koszt: 1 Kostka do Gry</div>"></div>';
-                }
-                con += '<div class="quest_desc">';
-                qrdy = quest.want.is_met;
-                con += '<div><b>' + LNG.lab18 + '</b>:<br />' + this.quest_want(quest.want, quest.qb_id, 1, quest.difficulty) + ' ' + extr + ' ' + extr1 + ' ' + extr2 + ' ' + extr3 + '</div>';
-                if (quest.time_limit) {
-                    con += '<div>' + LNG.lab145 + ': ' + this.showTimer(quest.want.tl - this.getTime()) + '<button class="newBtn option" data-option="quest_try_again" data-qb_id="' + quest.qb_id + '">' + LNG.lab146 + '</button></div>';
-                }
-                con += '</div>';
+        GAME.parseQuest = function(res){
+          var quest=res.q_step;
+          var con='<div class="quest_win diff'+quest.difficulty+'"><div class="sekcja">'+quest.header+'</div><div class="option closeicon" data-option="close_quest"></div><div class="quest_desc scroll"><span class="qtitle">&raquo; '+quest.title+'</span><hr />'+formatQuestDialogue(this.parseContent(quest.content).replaceAll('&player','<b class="orange">'+this.char_data.name+'</b>').replaceAll('&Player','<b class="orange">'+this.char_data.name+'</b>'), this.char_data.name)+'</div>';
+          var qrdy=true;
+          var conf='';
+        
+          if(quest.want){
+            var extr='';
+            if(quest.difficulty > 0 )
+            {
+              var ratio = this.getDiffQuestRatio(1,quest.difficulty);
+              if(ratio < 1) extr='<span class="green"> - '+(100-ratio*100)+'% </span>';
+              else extr='<span class="red"> + '+(ratio*100-100)+'% </span>';
+              //quest.want.maxv=parseInt(quest.want.maxv * ratio);
             }
-            if (quest.prize) {
-                var extr = '';
-                if (quest.difficulty > 0) {
-                    con += '<div class="quest_desc disabled"><b>' + LNG.lab452 + '</b>:<br />' + this.quest_prize(quest.prize) + '</div>';
-                    var ratio = this.getDiffQuestRatio(0, quest.difficulty);
-                    if (ratio < 1) extr = '<span class="red"> - ' + (100 - ratio * 100) + '% </span>';
-                    else extr = '<span class="green"> + ' + (ratio * 100 - 100) + '% </span>';
-                    var ratio2 = this.getDiffQuestRatio(2, quest.difficulty);
-                    if (ratio2 > 0) extr += '<span class="orange"> ' + ratio2 + '% szansy na Magiczną Rudę</span>';
-                    if (quest.prize.type == 7 || quest.prize.type == 52 || quest.prize.type == 57) quest.prize.amount = parseInt(quest.prize.amount * ratio);
-                    else quest.prize.id = parseInt(quest.prize.id * ratio);
-                    if (quest.prize.hasOwnProperty("exp")) quest.prize.exp = parseInt(quest.prize.exp * ratio);
-                    if (quest.prize.hasOwnProperty("add")) quest.prize.add = parseInt(quest.prize.add * ratio);
-                    con += '<div class="quest_desc"><b>' + LNG.lab21 + '</b>:<br />' + this.quest_prize(quest.prize) + ' ' + extr + '</div>';
-                } else {
-                    con += `<div class="quest_desc"><b>${LNG.lab21}</b>:<br />${this.quest_prize(quest.prize)} ${quest.prize.type === 40 ? kws.calcLVL(quest.prize.exp) : ""}</div>`;
-                }
-                if (quest.prize.type >= 99) conf = 'data-confirm="1"';
+            con+='<div class="quest_desc quest-requirements">';
+            qrdy=quest.want.is_met;
+            con+='<div><b class="quest-section-title">'+questTypeIcon(questTypeIcons.requirements,quest.want.type)+LNG.lab18+':</b><br />'+this.quest_want(quest.want,quest.qb_id,1,quest.difficulty)+' '+extr+'</div>';
+            if(quest.time_limit){
+              con+='<div>'+LNG.lab145+': '+this.showTimer(quest.want.tl-this.getTime())+'<button class="newBtn option" data-option="quest_try_again" data-qb_id="'+quest.qb_id+'">'+LNG.lab146+'</button></div>';
             }
-            if (qrdy) {
-                con += '<button class="option ans" data-option="finish_quest" ' + conf + ' data-button="1" data-qb_id="' + quest.qb_id + '">' + quest.buttton1 + '</button>';
-                if (quest.buttton2) con += '<button class="option ans" data-option="finish_quest" data-button="2" data-qb_id="' + quest.qb_id + '">' + quest.buttton2 + '</button>';
-                if (quest.buttton3) con += '<button class="option ans" data-option="finish_quest" data-button="3" data-qb_id="' + quest.qb_id + '">' + quest.buttton3 + '</button>';
+            con+='</div>';
+          }
+          if(quest.prize){
+            var extr='';
+            if(quest.difficulty > 0)
+            {
+              con+='<div class="quest_desc quest-reward disabled"><b class="quest-section-title">'+questTypeIcon(questTypeIcons.prizes,quest.prize.type)+LNG.lab452+':</b><br />'+this.quest_prize(quest.prize)+'</div>';
+              var ratio = this.getDiffQuestRatio(0,quest.difficulty);
+              if(ratio < 1) extr='<span class="red"> - '+(100-ratio*100)+'% </span>';
+              else extr='<span class="green"> + '+(ratio*100-100)+'% </span>';
+              var ratio2 = this.getDiffQuestRatio(2,quest.difficulty);
+              if(ratio2 > 0) extr+='<span class="orange"> '+ratio2+'% szansy na Magiczną Rudę</span>';
+              if(quest.prize.type == 7 || quest.prize.type == 52 || quest.prize.type == 57 ) quest.prize.amount=parseInt(quest.prize.amount*ratio);
+              else quest.prize.id=parseInt(quest.prize.id*ratio);
+              if(quest.prize.hasOwnProperty("exp")) quest.prize.exp = parseInt(quest.prize.exp * ratio);
+              if(quest.prize.hasOwnProperty("add")) quest.prize.add = parseInt(quest.prize.add * ratio);
+              con+='<div class="quest_desc quest-reward"><b class="quest-section-title">'+questTypeIcon(questTypeIcons.prizes,quest.prize.type)+LNG.lab21+':</b><br />'+this.quest_prize(quest.prize)+' '+extr+'</div>';
             }
-            con += '</div>';
-            JQS.qcc.html(con).show();
-            option_bind();
-            qaction_bind();
-            main_ekw_item_bind();
-            tooltip_bind();
-            if (res.q_step.want.riddle) {
-                kws.solveRiddle(res.q_step.want.riddle);
+            else 
+            {
+              con+='<div class="quest_desc quest-reward"><b class="quest-section-title">'+questTypeIcon(questTypeIcons.prizes,quest.prize.type)+LNG.lab21+':</b><br />'+this.quest_prize(quest.prize)+'</div>';
             }
-            setTimeout(() => {
-                if (quest.difficulty != 6 && quest.difficulty != 5 && roll2 && JQS.qcc.is(":visible")) {
-                    GAME.socket.emit('ga', {
-                        a: 22,
-                        type: 12,
-                        id: quest.qb_id
-                    });
-                } else {
-                    roll2 = false;
-                }
-            }, 300);
-            setTimeout(() => {
-                if (quest.difficulty != 6 && roll3 && JQS.qcc.is(":visible")) {
-                    GAME.socket.emit('ga', {
-                        a: 22,
-                        type: 12,
-                        id: quest.qb_id
-                    });
-                } else {
-                    roll3 = false;
-                }
-            }, 300);
-            setTimeout(() => {
-                if (quest.difficulty != 1 && roll1 && JQS.qcc.is(":visible")) {
-                    GAME.socket.emit('ga', {
-                        a: 22,
-                        type: 12,
-                        id: quest.qb_id
-                    });
-                } else {
-                    roll1 = false;
-                }
-            }, 300);
+            if(quest.prize.type>=99) conf='data-confirm="1"';
+          }
+          if(qrdy){
+            con+='<button class="option ans" data-option="finish_quest" '+conf+' data-button="1" data-qb_id="'+quest.qb_id+'">'+quest.buttton1+'</button>';
+            if(quest.buttton2) con+='<button class="option ans" data-option="finish_quest" data-button="2" data-qb_id="'+quest.qb_id+'">'+quest.buttton2+'</button>';
+            if(quest.buttton3) con+='<button class="option ans" data-option="finish_quest" data-button="3" data-qb_id="'+quest.qb_id+'">'+quest.buttton3+'</button>';
+          }
+          con+='</div>';
+          if(quest.want && quest.can_roll) {
+            con+='<div class="quest_roll  option" data-option="quest_roll"  data-qb_id="'+quest.qb_id+'" data-toggle="tooltip" data-original-title="<div class=tt>Losuj inną trudność zadania<br />Koszt: 1 Kostka do Gry</div>"></div>';
+            con+='<div class="quest_roll1 option" data-option="quest_roll1" data-qb_id="'+quest.qb_id+'" data-toggle="tooltip" data-original-title="<div class=tt>Losuj -50%<br />Koszt: 1 Kostka do Gry</div>"></div>';
+            con+='<div class="quest_roll2 option" data-option="quest_roll2" data-qb_id="'+quest.qb_id+'" data-toggle="tooltip" data-original-title="<div class=tt>Losuj 150% lub 200%<br />Koszt: 1 Kostka do Gry</div>"></div>';
+            con+='<div class="quest_roll3 option" data-option="quest_roll3" data-qb_id="'+quest.qb_id+'" data-toggle="tooltip" data-original-title="<div class=tt>Losuj 200%<br />Koszt: 1 Kostka do Gry</div>"></div>';
+          }
+          JQS.qcc.html(con).show();
+          option_bind();
+          qaction_bind();
+          main_ekw_item_bind();
+          tooltip_bind();
+          if (res.q_step.want.riddle) {
+              kws.solveRiddle(res.q_step.want.riddle);
+          }
+          setTimeout(() => {
+              if (quest.difficulty != 6 && quest.difficulty != 5 && roll2 && JQS.qcc.is(":visible")) {
+                  GAME.socket.emit('ga', {
+                      a: 22,
+                      type: 12,
+                      id: quest.qb_id
+                  });
+              } else {
+                  roll2 = false;
+              }
+          }, 300);
+          setTimeout(() => {
+              if (quest.difficulty != 6 && roll3 && JQS.qcc.is(":visible")) {
+                  GAME.socket.emit('ga', {
+                      a: 22,
+                      type: 12,
+                      id: quest.qb_id
+                  });
+              } else {
+                  roll3 = false;
+              }
+          }, 300);
+          setTimeout(() => {
+              if (quest.difficulty != 1 && roll1 && JQS.qcc.is(":visible")) {
+                  GAME.socket.emit('ga', {
+                      a: 22,
+                      type: 12,
+                      id: quest.qb_id
+                  });
+              } else {
+                  roll1 = false;
+              }
+          }, 300);
         };
         GAME.endQuest_o = GAME.endQuest;
         GAME.endQuest = function (quest_end) {
