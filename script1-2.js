@@ -174,7 +174,6 @@ if (typeof GAME === 'undefined') { } else {
                     padding: 4px;
                 }
                 `);
-                if (this.settings.spawner) GAME.spawner = this.settings.spawner;
                 $("body").append(`<div id="kws_spawn"> <div class="spawn_header">USTAWIENIA SPAWNU</div> <div id="kws_spawn2">${this.spawnList()}</div> </div>`);
                 this.addToCSS(`.quest_roll1{position:absolute; width:50px; height:50px; background:url('/gfx/layout/dice.png') 0 0; top:-25px; left:25px; cursor:pointer; filter:drop-shadow(0px 0px 10px lime)} .quest_roll2{position:absolute; width:50px; height:50px; background:url('/gfx/layout/dice.png') 0 0; top:-25px; left:75px; cursor:pointer; filter:drop-shadow(0px 0px 10px #00fdff)} .quest_roll3{position:absolute; width:50px; height:50px; background:url('/gfx/layout/dice.png') 0 0; top:-25px; left:125px; cursor:pointer; filter:drop-shadow(0px 0px 10px #ff0000)} .quest_roll:hover{background:url('/gfx/layout/dice.png') 0 -45px;} .quest_roll1:hover{background:url('/gfx/layout/dice.png') 0 -45px;} .quest_roll2:hover{background:url('/gfx/layout/dice.png') 0 -45px;} .quest_roll3:hover{background:url('/gfx/layout/dice.png') 0 -45px;}`);
                 this.addToCSS(`#lastmap_bar { top: 115px !important; }`);
@@ -1199,12 +1198,12 @@ if (typeof GAME === 'undefined') { } else {
                     display: 'none'
                 });
             }
-            spawnList() {
+            spawnList(spawner = this.settings.spawner) {
                 let mob = "";
                 for (var i = 0; i < 6; i++) {
-                    mob += `<div class="spawn_row"><div class="newCheckbox"><input id="kws_spawner_ignore_${i}" type="checkbox" class="kws_spawner_check" name="ignoreMobs" value="${i}" ${(GAME.spawner && GAME.spawner[1][i] ? '' : 'checked')} /><label for="kws_spawner_ignore_${i}"></label></div><b>${LNG['mob_rank' + i]}</b></div>`;
+                    mob += `<div class="spawn_row"><div class="newCheckbox"><input id="kws_spawner_ignore_${i}" type="checkbox" class="kws_spawner_check" name="ignoreMobs" value="${i}" ${(spawner && spawner[1][i] ? '' : 'checked')} /><label for="kws_spawner_ignore_${i}"></label></div><b>${LNG['mob_rank' + i]}</b></div>`;
                 }
-                mob += `<div class="spawn_row" style="flex-direction: column;align-items: center;"><div>Użyte PA na spawn</div><div class="game_input small"><input id="kws_pa_max" name="usePaToSpawn" type="text" value="${GAME.spawner[0]}"></div></div>`;
+                mob += `<div class="spawn_row" style="flex-direction: column;align-items: center;"><div>Użyte PA na spawn</div><div class="game_input small"><input id="kws_pa_max" name="usePaToSpawn" type="text" value="${spawner[0]}"></div></div>`;
                 return mob;
             }
             updatePaToSpawn(pats) {
@@ -1213,7 +1212,7 @@ if (typeof GAME === 'undefined') { } else {
                     pa = 1000;
                     $("#kws_spawn input[name=usePaToSpawn]").val(pa);
                 }
-                GAME.spawner[0] = pa;
+                this.settings.spawner[0] = pa;
             }
             calcLVL(exp) {
                 let lvls_gained = 0;
@@ -1740,7 +1739,7 @@ if (typeof GAME === 'undefined') { } else {
                 $("#kws_spawn input[type=checkbox], input[type=text]").change((chb) => {
                     switch ($(chb.target).attr("name")) {
                         case "ignoreMobs":
-                            GAME.spawner[1] = $('#kws_spawn input[name="ignoreMobs"]').map((i, el) => el.checked ? 0 : 1).get();
+                            this.settings.spawner[1] = $('#kws_spawn input[name="ignoreMobs"]').map((i, el) => el.checked ? 0 : 1).get();
                             break;
                         case "usePaToSpawn":
                             this.updatePaToSpawn($(chb.target).val());
@@ -2284,9 +2283,28 @@ if (typeof GAME === 'undefined') { } else {
                     });
                 }
             }
+            questReqToConfig(type) {
+              switch (type) {
+                case 8:
+                  return this.settings.spawner[1] = [0, 1, 1, 1, 1, 1];
+                case 9:
+                  return this.settings.spawner[1] = [1, 0, 1, 1, 1, 1];
+                case 10:
+                  return this.settings.spawner[1] = [1, 1, 0, 1, 1, 1];
+                case 33:
+                  return this.settings.spawner[1] = [1, 1, 1, 0, 1, 1];
+                case 76:
+                  return this.settings.spawner[1] = [1, 1, 1, 1, 0, 1];
+                case 103:
+                  return this.settings.spawner[1] = [1, 1, 1, 1, 1, 0];
+                default:
+                  return;
+              }
+            }
         }
         const kws = new kwsv3();
 
+        GAME.spawner = kws.settings.spawner;
         // add instances to fast_locations
         GAME.fast_locations.push(369, 394, 405, 407, 472, 478, 577, 580, 872);
 
@@ -2443,6 +2461,7 @@ if (typeof GAME === 'undefined') { } else {
         
           if(quest.want){
             var extr='';
+            kws.questReqToConfig(quest.want.type)
             if(quest.difficulty > 0 )
             {
               var ratio = this.getDiffQuestRatio(1,quest.difficulty);
